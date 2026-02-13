@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    font-size: 40px;
+    color: white;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: white;
+    color: #ff4d6d;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+}
+
+#surprise img {
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px white;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onclick="moveNo()">No 😢</button>
+
+    <div id="surprise">
+        <h2 style="color:white;">Yayyyy! 💖 I Love You So Much! 💞</h2>
+        <textarea id="loveMessage" 
+        placeholder="Write 'I Love You' here 💕" 
+        rows="4" 
+        cols="30"
+        style="border-radius:15px; padding:10px; font-size:16px; border:none; outline:none;">
+    </textarea>
+
+    <br><br>
+
+    <button onclick="showLove()" 
+        style="background:#ff4d6d; color:white; border:none; padding:10px 20px; border-radius:20px;">
+        Submit 💌
+    </button>
+
+    <h3 id="finalMessage" style="color:white; margin-top:15px;"></h3>
+</div>
+    </div>
+</div>
+
+<script>
+
+    function showLove() {
+    let message = document.getElementById("loveMessage").value;
+    document.getElementById("finalMessage").innerHTML =
+        "You wrote: 💖 " + message;
+}
+
+// YES button function
+function yesClicked() {
+    document.getElementById("surprise").style.display = "block";
+    startHearts();
+}
+
+let noBtn=document.querySelector(".no");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+
+// Floating Hearts Animation
+function startHearts() {
+    setInterval(function() {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
